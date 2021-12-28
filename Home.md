@@ -11,7 +11,7 @@ OS: Ubuntu 20.04
 
 # Packages
 ```
-root@localhost:~# apt-get install php apache2 mysql-server htop sendmail
+root@localhost:~# apt-get install php apache2 mysql-server htop sendmail vim
 root@localhost:~# systemctl enable mysql
 root@localhost:~# systemctl status apache2
 ```
