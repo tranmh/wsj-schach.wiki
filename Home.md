@@ -11,9 +11,13 @@ OS: Ubuntu 20.04
 
 # Packages
 ```
-root@localhost:~# apt-get install php apache2 mysql-server htop sendmail vim
+root@localhost:~# apt-get install php apache2 mysql-server htop sendmail vim php7.4-mysqli
 root@localhost:~# systemctl enable mysql
 root@localhost:~# systemctl status apache2
+root@localhost:~# apt-get install php-mysql
+root@localhost:~# apt-get install php-curl php-gd php-mbstring php-xml php-xmlrpc php-soap php-intl php-zip
+root@localhost:~# systemctl restart apache2
+
 ```
 
 # Database and files from Idefix (Joomla 3.10.x)
