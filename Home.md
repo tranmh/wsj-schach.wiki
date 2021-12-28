@@ -20,6 +20,9 @@ root@localhost:~# systemctl status apache2
 ```
 scp -rp /var/www/j25wsj/htdocs/* root@212.227.209.166:/var/www/html/
 scp -rp /var/mysqlbackup/cms/j25wsj_*.sql root@212.227.209.166:/var/mysqlbackup/cms/
+
+chown -R www-data:www-data /var/www/html/*
+chmod -R 777 /var/lib/php/sessions
 ```
 
 # MySQL create database and user
