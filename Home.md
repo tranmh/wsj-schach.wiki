@@ -115,6 +115,10 @@ root@localhost:/var/www/html# vi configuration.php
         public $tmp_path = '/var/www/tmp';
 ```
 
+# Update
+
+Follow https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
