@@ -1,0 +1,1 @@
+wsj-schach 212.227.209.166 1 vCore 0.5 GB 10 GB	Ubuntu20.04
