@@ -25,7 +25,7 @@ root@localhost:~# systemctl restart apache2
 scp -rp /var/www/j25wsj/htdocs/* root@212.227.209.166:/var/www/html/
 scp -rp /var/mysqlbackup/cms/j25wsj_*.sql root@212.227.209.166:/var/mysqlbackup/cms/
 
-chown -R www-data:www-data /var/www/html/*
+chown -R www-data:www-data /var/www/html
 chmod -R 777 /var/lib/php/sessions
 ```
 
@@ -62,8 +62,60 @@ mysql> source /var/mysqlbackup/cms/all.sql; commit;
 ```
 
 ```
-http://212.227.209.166/administrator/ with 
+http://212.227.209.166/administrator/ with error, if something is missing.
 
 PHP Warning:  session_start(): Failed to read session data: user (path: /var/lib/php/sessions) in /var/www/html/libraries/joomla/session/handler/native.php on line 260
 ```
 
+# Create an admin account 
+```
+INSERT INTO `j25wsj_users`
+   (`name`, `username`, `password`, `params`, `registerDate`, `lastvisitDate`, `lastResetTime`)
+VALUES ('Administrator2', 'admin2',
+    'd2064d358136996bd22421584a7cb33e:trd7TvKHx6dMeoMmBVxYmg0vuXEA4199', '', NOW(), NOW(), NOW());
+INSERT INTO `j25wsj_user_usergroup_map` (`user_id`,`group_id`)
+VALUES (LAST_INSERT_ID(),'8');
+```
+
+login and change the password for admin2:
+
+http://212.227.209.166/administrator/index.php?option=com_admin&view=profile&layout=edit
+
+# php.ini
+
+```
+root@localhost:/var/www# mkdir tmp
+root@localhost:/var/www# chown -R www-data:www-data tmp
+
+root@localhost:/etc/php/7.4/apache2# diff php.ini php.ini.orig_2021-12-28
+694c694
+< post_max_size = 200M
+---
+> post_max_size = 8M
+842c842
+< upload_tmp_dir = /var/www/tmp
+---
+> ;upload_tmp_dir =
+846c846
+< upload_max_filesize = 200M
+---
+> upload_max_filesize = 2M
+
+systemctl restart apache2
+```
+
+# configuration.php
+
+```
+root@localhost:/var/www# mkdir logs
+root@localhost:/var/www# chown -R www-data:www-data logs
+
+root@localhost:/var/www/html# vi configuration.php
+        public $log_path = '/var/www/logs';
+        public $tmp_path = '/var/www/tmp';
+```
+
+# Useful links
+
+- https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
+- https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration
