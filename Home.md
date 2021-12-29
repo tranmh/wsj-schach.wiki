@@ -11,13 +11,12 @@ OS: Ubuntu 20.04
 
 # Packages
 ```
-root@localhost:~# apt-get install php apache2 mysql-server htop sendmail vim php7.4-mysqli
-root@localhost:~# systemctl enable mysql
-root@localhost:~# systemctl status apache2
-root@localhost:~# apt-get install php-mysql
-root@localhost:~# apt-get install php-curl php-gd php-mbstring php-xml php-xmlrpc php-soap php-intl php-zip
-root@localhost:~# systemctl restart apache2
-
+apt-get install php apache2 mysql-server htop sendmail vim php7.4-mysqli
+systemctl enable mysql
+systemctl status apache2
+apt-get install php-mysql
+apt-get install php-curl php-gd php-mbstring php-xml php-xmlrpc php-soap php-intl php-zip
+systemctl restart apache2
 ```
 
 # Database and files from Idefix (Joomla 3.10.x)
@@ -202,7 +201,7 @@ date
 systemctl status systemd-timesyncd
 vi /etc/systemd/timesyncd.conf
 # add 
-# NTP=ntp1.rz-ip.net
+# NTP=ntp.uni-osnabrueck.de
 # FallbackNTP=ntp.ubuntu.com
 timedatectl set-ntp 1
 systemctl restart systemd-timesyncd
@@ -227,7 +226,40 @@ systemctl status acronis_mms
 vi /var/lib/Acronis/BackupAndRecovery/MMS/mms.0.log
 ```
 
+# Apache with PHP-FPM
+
+see also https://tecadmin.net/setup-apache-php-fpm-ubuntu-20-04/
+
+```
+sudo apt install php7.4 php7.4-fpm
+a2enmod proxy_fcgi setenvif
+a2enconf php7.4-fpm
+
+vim /etc/apache2/sites-available/000-default.conf
+#add the following lines:
+<FilesMatch \.php$>
+	# 2.4.10+ can proxy to unix socket
+	SetHandler "proxy:unix:/var/run/php/php7.4-fpm.sock|fcgi://localhost"
+</FilesMatch>
+
+# we use the php.ini, which was already configured with apache2
+mv /etc/php/7.4/fpm/php.ini /etc/php/7.4/fpm/php.ini_orig_2021-12-29
+ln -s /etc/php/7.4/apache2/php.ini /etc/php/7.4/fpm/php.ini
+
+systemctl restart apache2
+systemctl restart php7.4-fpm
+
+# tests:
+systemctl status php7.4-fpm
+echo "<?php phpinfo(); ?>" > /var/www/html/info.php
+# you should see "Server API FPM/FastCGI"
+```
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
 - https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration
+- https://tecadmin.net/setup-apache-php-fpm-ubuntu-20-04/
+- https://www.digitalocean.com/community/tutorials/how-to-set-up-time-synchronization-on-ubuntu-20-04
+- https://www.rz.uni-osnabrueck.de/Dienste/NTP/ubuntu.htm
+- https://github.com/joomla-docker/docker-joomla
