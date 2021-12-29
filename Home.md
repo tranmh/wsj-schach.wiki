@@ -211,7 +211,21 @@ systemctl status systemd-timesyncd
 
 # Backup
 
-We use the default backup client feature of Strato in scp.strato.de. Need to configure / test here.
+We use the default backup client feature of Strato in scp.strato.de. You can see it at the cyber proctection console. 
+
+Wöchentlich vollständig, täglich inkrementell.
+
+Aufbewahrungsdauer
+
+- Monatlich: 6 Monate
+- Wöchentlich: 4 Wochen
+- Täglich: 7 Tage
+
+```
+systemctl status acronis_mms
+# backup log:
+vi /var/lib/Acronis/BackupAndRecovery/MMS/mms.0.log
+```
 
 # Useful links
 
