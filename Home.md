@@ -88,6 +88,10 @@ root@localhost:/var/www# mkdir tmp
 root@localhost:/var/www# chown -R www-data:www-data tmp
 
 root@localhost:/etc/php/7.4/apache2# diff php.ini php.ini.orig_2021-12-28
+215c215
+< output_buffering = Off
+---
+> output_buffering = 4096
 694c694
 < post_max_size = 200M
 ---
