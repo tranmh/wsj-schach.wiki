@@ -122,10 +122,19 @@ root@localhost:/var/www/html# vi configuration.php
 # htaccess
 
 ```
+root@localhost:/var/www/html# apache2ctl -M
+# "rewrite_module (shared)" was not seen
+root@localhost:/var/www/html# a2enmod rewrite
+Enabling module rewrite.
+To activate the new configuration, you need to run:
+  systemctl restart apache2
+root@localhost:/var/www/html# systemctl restart apache2
+root@localhost:/var/www/html# apache2ctl -M
+# "rewrite_module (shared)" is now listed
+
 root@localhost:/var/www/html# mv .htaccess .htaccess.orig_2021-12-29
 root@localhost:/var/www/html# cp htaccess.txt .htaccess
 root@localhost:/var/www/html# chown www-data:www-data .htaccess
-
 ```
 
 # ssh authorized_keys from Idefix
