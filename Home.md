@@ -185,6 +185,34 @@ root@localhost:/etc/logrotate.d# cat apache2
 
 Follow https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration we were hit by error 'Class 'JDispatcher' not found'. So **no update** to Joomla 4.0.5 yet.
 
+# Mail forwarding of root user
+
+```
+ echo "it@svw.info, /root/mailbox" > /root/.forward
+```
+
+# Time
+
+```
+date
+#timedatectl list-timezones
+timedatectl set-timezone Europe/Berlin
+date
+
+systemctl status systemd-timesyncd
+vi /etc/systemd/timesyncd.conf
+# add 
+# NTP=ntp1.rz-ip.net
+# FallbackNTP=ntp.ubuntu.com
+timedatectl set-ntp 1
+systemctl restart systemd-timesyncd
+systemctl status systemd-timesyncd
+```
+
+# Backup
+
+We use the default backup client feature of Strato in scp.strato.de. Need to configure / test here.
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
