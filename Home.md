@@ -119,6 +119,15 @@ root@localhost:/var/www/html# vi configuration.php
         public $tmp_path = '/var/www/tmp';
 ```
 
+# htaccess
+
+```
+root@localhost:/var/www/html# mv .htaccess .htaccess.orig_2021-12-29
+root@localhost:/var/www/html# cp htaccess.txt .htaccess
+root@localhost:/var/www/html# chown www-data:www-data .htaccess
+
+```
+
 # ssh authorized_keys from Idefix
 
 ```
