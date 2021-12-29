@@ -77,7 +77,7 @@ INSERT INTO `j25wsj_user_usergroup_map` (`user_id`,`group_id`)
 VALUES (LAST_INSERT_ID(),'8');
 ```
 
-login and change the password for admin2:
+login with password secret and change the password for admin2:
 
 http://212.227.209.166/administrator/index.php?option=com_admin&view=profile&layout=edit
 
@@ -132,9 +132,14 @@ root@localhost:/var/www/html# systemctl restart apache2
 root@localhost:/var/www/html# apache2ctl -M
 # "rewrite_module (shared)" is now listed
 
-root@localhost:/var/www/html# mv .htaccess .htaccess.orig_2021-12-29
-root@localhost:/var/www/html# cp htaccess.txt .htaccess
-root@localhost:/var/www/html# chown www-data:www-data .htaccess
+root@localhost:/etc/apache2/sites-enabled# vi 000-default.conf
+<Directory /var/www/html>
+        Options +Includes -Indexes +MultiViews
+        AllowOverride All
+</Directory>
+
+<VirtualHost *:80>
+        RewriteEngine on
 ```
 
 # ssh authorized_keys from Idefix
@@ -143,10 +148,42 @@ root@localhost:/var/www/html# chown www-data:www-data .htaccess
 scp /root/.ssh/authorized_keys root@212.227.209.166:/root/.ssh/
 ```
 
+# Apache2 log rotation
 
-# Update
+The default one seems to be good enough:
 
-Follow https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration
+```
+root@localhost:/etc/logrotate.d# cat apache2
+/var/log/apache2/*.log {
+    daily
+    missingok
+    rotate 14
+    compress
+    delaycompress
+    notifempty
+    create 640 root adm
+    sharedscripts
+    postrotate
+                if invoke-rc.d apache2 status > /dev/null 2>&1; then \
+                    invoke-rc.d apache2 reload > /dev/null 2>&1; \
+                fi;
+    endscript
+    prerotate
+        if [ -d /etc/logrotate.d/httpd-prerotate ]; then \
+            run-parts /etc/logrotate.d/httpd-prerotate; \
+        fi; \
+    endscript
+}
+```
+
+# Test
+
+- Visit the frontend test all sites.
+- Visit the backend as admin2 and modify one existing page, save and check if you can see the changes on frontend.
+
+# Update to Joomla! 4
+
+Follow https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration we were hit by error 'Class 'JDispatcher' not found'. So **no update** to Joomla 4.0.5 yet.
 
 # Useful links
 
