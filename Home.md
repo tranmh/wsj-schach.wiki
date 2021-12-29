@@ -263,3 +263,4 @@ echo "<?php phpinfo(); ?>" > /var/www/html/info.php
 - https://www.digitalocean.com/community/tutorials/how-to-set-up-time-synchronization-on-ubuntu-20-04
 - https://www.rz.uni-osnabrueck.de/Dienste/NTP/ubuntu.htm
 - https://github.com/joomla-docker/docker-joomla
+- https://serverspace.io/support/help/how-to-get-lets-encrypt-ssl-on-ubuntu/
