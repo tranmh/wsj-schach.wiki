@@ -293,7 +293,8 @@ RewriteRule ^ https://wsj-schach.de%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
 systemctl restart apache2
 
-# FIXME: still do not support https://www.wsj-schach.de
+# FIXME: still do not support https://www.wsj-schach.de in Firefox, Chrome accepts it with warning:
+Redirecting navigation www.wsj-schach.de -> wsj-schach.de because the server presented a certificate valid for wsj-schach.de but not for www.wsj-schach.de. To disable such redirects launch Chrome with the following flag: --disable-features=SSLCommonNameMismatchHandling
 ```
 
 # Useful links
