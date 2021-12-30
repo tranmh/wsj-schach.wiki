@@ -282,16 +282,18 @@ vi /var/www/html/templates/svw2/index.php
 # $doc->addStyleSheet("https://css.svw.info/yaml412/css/svw.css");
 
 # check 3
-# want have forward http[s]://www.wsj-schach.de to wsj-schach.de, add the following lines to:
+# want have forward http://www.wsj-schach.de to https://wsj-schach.de, add the following lines to:
 vi /etc/apache2/sites-enabled/000-default.conf
 <VirtualHost *:80>
 ...
 RewriteEngine on
 RewriteCond %{SERVER_NAME} =wsj-schach.de [OR]
 RewriteCond %{SERVER_NAME} =www.wsj-schach.de
-RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+RewriteRule ^ https://wsj-schach.de%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
 systemctl restart apache2
+
+# FIXME: still do not support https://www.wsj-schach.de
 ```
 
 # Useful links
