@@ -198,6 +198,7 @@ root@localhost:/var/www# chown -R www-data:www-data logs
 root@localhost:/var/www/html# vi configuration.php
         public $log_path = '/var/www/logs';
         public $tmp_path = '/var/www/tmp';
+        public $force_ssl = '0'; # hot advice from Holger
 ```
 
 # MySQL database import
