@@ -255,6 +255,26 @@ echo "<?php phpinfo(); ?>" > /var/www/html/info.php
 # you should see "Server API FPM/FastCGI"
 ```
 
+# SSL 
+
+Follow https://serverspace.io/support/help/how-to-get-lets-encrypt-ssl-on-ubuntu/
+
+```
+sudo ufw allow 80
+sudo ufw allow 443
+sudo apt install letsencrypt
+sudo systemctl status certbot.timer
+sudo certbot certonly --standalone --agree-tos --preferred-challenges http -d wsj-schach.de
+apt install python3-certbot-apache
+sudo certbot --apache --agree-tos --preferred-challenges http -d wsj-schach.de
+# check 
+# https://www.ssllabs.com/ssltest/analyze.html?d=wsj-schach.de # using browser
+# visit https://wsj-schach.de/ and http://wsj-schach.de/
+
+# forward http://wsj-schach.de to https://wsj-schach.de does not work yet.
+# need to change template to point to https://css.svw.info instead of http://css.svw.info
+```
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
