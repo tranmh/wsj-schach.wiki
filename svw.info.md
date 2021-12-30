@@ -303,7 +303,9 @@ sudo a2enmod ssl
 # disable the following lines in 000-default.conf for testing purpose. FIXME: revert this change, if changing dns to new server
 #        RewriteCond %{HTTPS} off
 #        RewriteRule ^(.*)$ https://www.svw.info$1 [R=301,L]
-
+#    RewriteCond %{REQUEST_URI} !=/server-status
+#    RewriteCond %{HTTP_HOST} !^www.svw.info$
+#    RewriteRule ^(.*)$ http://www.svw.info$1 [R=301]
 systemctl restart apache2
 ```
 
