@@ -83,8 +83,8 @@ http://212.227.209.166/administrator/index.php?option=com_admin&view=profile&lay
 # php.ini
 
 ```
-root@localhost:/var/www# mkdir tmp
-root@localhost:/var/www# chown -R www-data:www-data tmp
+mkdir /var/www/tmp
+chown -R www-data:www-data /var/www/tmp
 
 root@localhost:/etc/php/7.4/apache2# diff php.ini php.ini.orig_2021-12-28
 215c215
@@ -131,7 +131,7 @@ root@localhost:/var/www/html# systemctl restart apache2
 root@localhost:/var/www/html# apache2ctl -M
 # "rewrite_module (shared)" is now listed
 
-root@localhost:/etc/apache2/sites-enabled# vi 000-default.conf
+vi /etc/apache2/sites-enabled/000-default.conf
 <Directory /var/www/html>
         Options +Includes -Indexes +MultiViews
         AllowOverride All
@@ -152,7 +152,7 @@ scp /root/.ssh/authorized_keys root@212.227.209.166:/root/.ssh/
 The default one seems to be good enough:
 
 ```
-root@localhost:/etc/logrotate.d# cat apache2
+cat /etc/logrotate.d/apache2
 /var/log/apache2/*.log {
     daily
     missingok
@@ -205,6 +205,7 @@ vi /etc/systemd/timesyncd.conf
 # FallbackNTP=ntp.ubuntu.com
 timedatectl set-ntp 1
 systemctl restart systemd-timesyncd
+sleep 10
 systemctl status systemd-timesyncd
 ```
 
@@ -231,7 +232,10 @@ vi /var/lib/Acronis/BackupAndRecovery/MMS/mms.0.log
 see also https://tecadmin.net/setup-apache-php-fpm-ubuntu-20-04/
 
 ```
-sudo apt install php7.4 php7.4-fpm
+sudo apt update 
+sudo apt install apache2 libapache2-mod-fcgid -y
+
+sudo apt install php7.4 php7.4-fpm -y
 a2enmod proxy_fcgi setenvif
 a2enconf php7.4-fpm
 
