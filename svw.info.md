@@ -189,6 +189,17 @@ root@localhost:/var/www# chown -R www-data:www-data html
 #chmod -R 777 /var/lib/php/sessions
 ```
 
+# configuration.php
+
+```
+root@localhost:/var/www# mkdir logs
+root@localhost:/var/www# chown -R www-data:www-data logs
+
+root@localhost:/var/www/html# vi configuration.php
+        public $log_path = '/var/www/logs';
+        public $tmp_path = '/var/www/tmp';
+```
+
 # MySQL database import
 ```
 root@localhost:/var/mysqlbackup/cms# cat j25svw_*.sql > all.sql
@@ -237,6 +248,7 @@ mysql> source /var/mysqlbackup/cms/all.sql; commit;
 	Zeile 77: ERROR 1062 (23000): Duplicate entry '8 eissler' for key 'j25svw_finder_terms.idx_term'
 	Zeile 81: ERROR 1062 (23000): Duplicate entry 'tromso' for key 'j25svw_finder_terms.idx_term'
 	Zeile 82: ERROR 1062 (23000): Duplicate entry 'dre�ler' for key 'j25svw_finder_terms.idx_term'
+```
 
 # Create an admin account
 
