@@ -189,6 +189,70 @@ root@localhost:/var/www# chown -R www-data:www-data html
 #chmod -R 777 /var/lib/php/sessions
 ```
 
+# MySQL database import
+```
+root@localhost:/var/mysqlbackup/cms# cat j25svw_*.sql > all.sql
+
+mysql> use cms;
+mysql> SET autocommit=0 ;
+mysql> source /var/mysqlbackup/cms/all.sql; commit;
+
+	Zeile 1: ERROR 1062 (23000): Duplicate entry 'meldeschluss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 2: ERROR 1062 (23000): Duplicate entry 'weiss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 6: ERROR 1062 (23000): Duplicate entry '1 wei�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 7: ERROR 1062 (23000): Duplicate entry 'der meldeschluss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 8: ERROR 1062 (23000): Duplicate entry 'an alexander geilfuss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 9: ERROR 1062 (23000): Duplicate entry '3 h�ussler' for key 'j25svw_finder_terms.idx_term'
+	Zeile 13: ERROR 1062 (23000): Duplicate entry 'bu�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 14: ERROR 1062 (23000): Duplicate entry 'biberach riss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 15: ERROR 1062 (23000): Duplicate entry '19 weiss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 22: ERROR 1062 (23000): Duplicate entry 'aussenseiter' for key 'j25svw_finder_terms.idx_term'
+	Zeile 23: ERROR 1062 (23000): Duplicate entry 'verstoss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 24: ERROR 1062 (23000): Duplicate entry 'beratung und beschlu�fassung' for key 'j25svw_finder_terms.idx_term'
+	Zeile 25: ERROR 1062 (23000): Duplicate entry 'strauss martin 1' for key 'j25svw_finder_terms.idx_term'
+	Zeile 26: ERROR 1062 (23000): Duplicate entry 'mu�te leider' for key 'j25svw_finder_terms.idx_term'
+	Zeile 33: ERROR 1062 (23000): Duplicate entry 'hoffen dass' for key 'j25svw_finder_terms.idx_term'
+	Zeile 34: ERROR 1062 (23000): Duplicate entry 'ordnungsgem�ss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 35: ERROR 1062 (23000): Duplicate entry '6 wei�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 36: ERROR 1062 (23000): Duplicate entry 'hinzu dass' for key 'j25svw_finder_terms.idx_term'
+	Zeile 37: ERROR 1062 (23000): Duplicate entry 'pa�-nr' for key 'j25svw_finder_terms.idx_term'
+	Zeile 38: ERROR 1062 (23000): Duplicate entry 'de anmeldeschluss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 39: ERROR 1062 (23000): Duplicate entry 'jakob fessler' for key 'j25svw_finder_terms.idx_term'
+	Zeile 40: ERROR 1062 (23000): Duplicate entry 'soda�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 41: ERROR 1062 (23000): Duplicate entry 'schlu�bestimmungen' for key 'j25svw_finder_terms.idx_term'
+	Zeile 45: ERROR 1062 (23000): Duplicate entry '12 weiss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 49: ERROR 1062 (23000): Duplicate entry 'reuss herbert' for key 'j25svw_finder_terms.idx_term'
+	Zeile 50: ERROR 1062 (23000): Duplicate entry 'bsl klaus fu�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 51: ERROR 1062 (23000): Duplicate entry 'freundlichen schachgr�ssen' for key 'j25svw_finder_terms.idx_term'
+	Zeile 52: ERROR 1062 (23000): Duplicate entry 'stoll sc wei�e' for key 'j25svw_finder_terms.idx_term'
+	Zeile 56: ERROR 1062 (23000): Duplicate entry 'gru�wort zum' for key 'j25svw_finder_terms.idx_term'
+	Zeile 57: ERROR 1062 (23000): Duplicate entry 'und beschlu�fassung �ber' for key 'j25svw_finder_terms.idx_term'
+	Zeile 61: ERROR 1062 (23000): Duplicate entry '1 fu�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 65: ERROR 1062 (23000): Duplicate entry 'beachten dass jeder' for key 'j25svw_finder_terms.idx_term'
+	Zeile 69: ERROR 1062 (23000): Duplicate entry '00 uhr anmeldeschlu�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 70: ERROR 1062 (23000): Duplicate entry 'von klaus fuss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 74: ERROR 1062 (23000): Duplicate entry 'gro�-sachsenheim 4' for key 'j25svw_finder_terms.idx_term'
+	Zeile 75: ERROR 1062 (23000): Duplicate entry '0 1 fu�' for key 'j25svw_finder_terms.idx_term'
+	Zeile 76: ERROR 1062 (23000): Duplicate entry 'wem im v�hlinschloss' for key 'j25svw_finder_terms.idx_term'
+	Zeile 77: ERROR 1062 (23000): Duplicate entry '8 eissler' for key 'j25svw_finder_terms.idx_term'
+	Zeile 81: ERROR 1062 (23000): Duplicate entry 'tromso' for key 'j25svw_finder_terms.idx_term'
+	Zeile 82: ERROR 1062 (23000): Duplicate entry 'dre�ler' for key 'j25svw_finder_terms.idx_term'
+
+# Create an admin account
+
+```
+INSERT INTO `j25svw_users`
+   (`name`, `username`, `password`, `params`, `registerDate`, `lastvisitDate`, `lastResetTime`)
+VALUES ('Administrator2', 'admin2',
+    'd2064d358136996bd22421584a7cb33e:trd7TvKHx6dMeoMmBVxYmg0vuXEA4199', '', NOW(), NOW(), NOW());
+INSERT INTO `j25svw_user_usergroup_map` (`user_id`,`group_id`)
+VALUES (LAST_INSERT_ID(),'8');
+```
+
+login with password secret and change the password for admin2:
+
+http://212.227.75.118/administrator/index.php?option=com_admin&view=profile&layout=edit
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
