@@ -267,16 +267,31 @@ sudo systemctl status certbot.timer
 sudo certbot certonly --standalone --agree-tos --preferred-challenges http -d wsj-schach.de
 apt install python3-certbot-apache
 sudo certbot --apache --agree-tos --preferred-challenges http -d wsj-schach.de
-# check 
+
+# check 1
 # https://www.ssllabs.com/ssltest/analyze.html?d=wsj-schach.de # using browser
 # visit https://wsj-schach.de/ and http://wsj-schach.de/
 # forward http://wsj-schach.de to https://wsj-schach.de works
+
+# check 2
 # need to change template to point to https://css.svw.info instead of http://css.svw.info
 vi /var/www/html/templates/svw2/index.php
 # change 
 # $doc->addStyleSheet("http://css.svw.info/yaml412/css/svw.css");
 # to 
 # $doc->addStyleSheet("https://css.svw.info/yaml412/css/svw.css");
+
+# check 3
+# want have forward http[s]://www.wsj-schach.de to wsj-schach.de, add the following lines to:
+vi /etc/apache2/sites-enabled/000-default.conf
+<VirtualHost *:80>
+...
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =wsj-schach.de [OR]
+RewriteCond %{SERVER_NAME} =www.wsj-schach.de
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+systemctl restart apache2
 ```
 
 # Useful links
