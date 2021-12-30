@@ -270,9 +270,13 @@ sudo certbot --apache --agree-tos --preferred-challenges http -d wsj-schach.de
 # check 
 # https://www.ssllabs.com/ssltest/analyze.html?d=wsj-schach.de # using browser
 # visit https://wsj-schach.de/ and http://wsj-schach.de/
-
-# forward http://wsj-schach.de to https://wsj-schach.de does not work yet.
+# forward http://wsj-schach.de to https://wsj-schach.de works
 # need to change template to point to https://css.svw.info instead of http://css.svw.info
+vi /var/www/html/templates/svw2/index.php
+# change 
+# $doc->addStyleSheet("http://css.svw.info/yaml412/css/svw.css");
+# to 
+# $doc->addStyleSheet("https://css.svw.info/yaml412/css/svw.css");
 ```
 
 # Useful links
