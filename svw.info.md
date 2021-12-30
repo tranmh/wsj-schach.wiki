@@ -266,6 +266,47 @@ login with password secret and change the password for admin2:
 
 http://212.227.75.118/administrator/index.php?option=com_admin&view=profile&layout=edit
 
+# Copy Apache conf and ssl certificate and use the same paths
+
+```
+root@localhost:/etc/apache2/sites-available# mv 000-default.conf 000-default.conf.orig_2021-12-30
+root@localhost:/etc/apache2/sites-available# mv default-ssl.conf default-ssl.conf.orig_2021-12-30
+root@localhost:/etc/apache2/sites-available# scp -p cuong@svw.info:/etc/apache2/sites-available/000-default.conf .
+root@localhost:/etc/apache2/sites-available# scp -p cuong@svw.info:/etc/apache2/sites-available/000-default-ssl.conf .
+root@localhost:/etc/apache2/sites-enabled# ln -s ../sites-available/000-default-ssl.conf
+
+root@localhost:/etc/apache2# scp -rp cuong@svw.info:/etc/apache2/ssl .
+
+root@localhost:/var/www# mv html htdocs
+root@localhost:/var/www# mkdir j25svw
+root@localhost:/var/www# mv htdocs logs tmp j25svw/
+
+root@localhost:/var/www/j25svw/htdocs# vi configuration.php
+        public $log_path = '/var/www/j25svw/logs';
+        public $tmp_path = '/var/www/j25svw/tmp';
+
+sudo a2enmod ssl
+#sudo a2enmod suexec
+#apt-get install libapache2-mod-ruid2
+#apt-get install apache2-suexec-custom
+# disable line 'SuexecUserGroup portal webuser' in 000-default.conf and 000-default-ssl.conf
+
+# disable the following lines in 000-default.conf and 000-default-ssl.conf
+#Alias /fcgi-bin/php5-fpm /fcgi-bin-php5-fpm-svw-ssl
+#FastCgiExternalServer /fcgi-bin-php5-fpm-svw-ssl -socket /var/run/php-fpm-svw-ssl.sock -idle-timeout 6000 -flush -pass-header Authorization
+# and replace it with
+        <FilesMatch \.php$>
+                # 2.4.10+ can proxy to unix socket
+                SetHandler "proxy:unix:/var/run/php/php7.4-fpm.sock|fcgi://localhost"
+        </FilesMatch>
+
+# disable the following lines in 000-default.conf for testing purpose. FIXME: revert this change, if changing dns to new server
+#        RewriteCond %{HTTPS} off
+#        RewriteRule ^(.*)$ https://www.svw.info$1 [R=301,L]
+
+systemctl restart apache2
+```
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
