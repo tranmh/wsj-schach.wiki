@@ -186,7 +186,7 @@ root@localhost:/var/www# tar xfvz htdocs.tar.gz
 root@localhost:/var/www# mv htdocs html
 root@localhost:/var/www# chown -R www-data:www-data html
 
-#chmod -R 777 /var/lib/php/sessions
+chmod -R 777 /var/lib/php/sessions
 ```
 
 # configuration.php
