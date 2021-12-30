@@ -5,7 +5,7 @@ Name: svw.info
 IP: 212.227.75.118
 Core: 1 vCore 
 RAM: 0.5 GB 
-SSD: 20 GB	
+SSD: 40 GB	
 OS: Ubuntu 20.04
 ```
 
@@ -145,6 +145,9 @@ TODO, need to check cyber proctection console.
 see also https://tecadmin.net/setup-apache-php-fpm-ubuntu-20-04/
 
 ```
+sudo apt update 
+sudo apt install apache2 libapache2-mod-fcgid -y
+
 sudo apt install php7.4 php7.4-fpm -y
 a2enmod proxy_fcgi setenvif
 a2enconf php7.4-fpm
@@ -168,3 +171,31 @@ systemctl status php7.4-fpm
 echo "<?php phpinfo(); ?>" > /var/www/html/info.php
 # you should see "Server API FPM/FastCGI"
 ```
+
+# Resize / from 20GB to 40GB
+
+using https://www.strato.de/faq/server/was-ist-beim-veraendern-der-block-storage-groesze-zu-beachten/#LVM-Ubuntu
+
+# Database and files from Idefix (Joomla 3.10.x)
+```
+scp -rp /var/mysqlbackup/cms/j25svw_*.sql root@212.227.75.118:/var/mysqlbackup/cms/
+
+scp -rp /var/www/j25svw/htdocs.tar.gz root@212.227.75.118:/var/www/
+mkdir -p /var/mysqlbackup/cms/
+root@localhost:/var/www# tar xfvz htdocs.tar.gz
+root@localhost:/var/www# mv htdocs html
+root@localhost:/var/www# chown -R www-data:www-data html
+
+#chmod -R 777 /var/lib/php/sessions
+```
+
+# Useful links
+
+- https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
+- https://docs.joomla.org/Joomla_3.x_to_4.x_Step_by_Step_Migration
+- https://tecadmin.net/setup-apache-php-fpm-ubuntu-20-04/
+- https://www.digitalocean.com/community/tutorials/how-to-set-up-time-synchronization-on-ubuntu-20-04
+- https://www.rz.uni-osnabrueck.de/Dienste/NTP/ubuntu.htm
+- https://github.com/joomla-docker/docker-joomla
+- https://serverspace.io/support/help/how-to-get-lets-encrypt-ssl-on-ubuntu/
+- https://www.strato.de/faq/server/was-ist-beim-veraendern-der-block-storage-groesze-zu-beachten/#LVM-Ubuntu
