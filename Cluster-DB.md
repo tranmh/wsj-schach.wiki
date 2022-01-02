@@ -10,6 +10,16 @@ listen mysql-cluster
     option mysql-check user haproxy_check
     balance roundrobin
     server db_cluster_node_1 82.165.222.185:3306 check # backup
+listen stats
+        bind 127.0.0.1:1936
+        mode            http
+        log             global
+
+        stats enable
+        stats hide-version
+        stats refresh 30s
+        stats show-node
+        stats auth haproxy:haproxy
 
 systemctl restart haproxy
 ```
