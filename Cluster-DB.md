@@ -104,6 +104,10 @@ sudo mysqld_bootstrap
 mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 ```
 
+```
+FIXME: setting no password for mysql may breaks.
+```
+
 # Useful Links
 
 - https://www.digitalocean.com/community/tutorials/how-to-configure-a-galera-cluster-with-mysql-on-ubuntu-18-04-servers-de
