@@ -315,7 +315,7 @@ journalctl --vacuum-size=100M
 journalctl --disk-usage
 
 du -sh /var/lib/mysql
-vi mysql.conf.d/mysqld.cnf
+vi /etc/mysql/mysql.conf.d/mysqld.cnf
 # binlog_expire_logs_seconds      = 864000
 # max_binlog_size   = 100M
 systemctl restart mysql.service
