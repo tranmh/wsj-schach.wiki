@@ -5,7 +5,7 @@ Name: wsj-schach
 IP: 212.227.209.166 
 Core: 1 vCore 
 RAM: 0.5 GB 
-SSD: 10 GB	
+SSD: 20 GB	
 OS: Ubuntu 20.04
 ```
 
