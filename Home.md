@@ -301,6 +301,28 @@ systemctl restart apache2
 Redirecting navigation www.wsj-schach.de -> wsj-schach.de because the server presented a certificate valid for wsj-schach.de but not for www.wsj-schach.de. To disable such redirects launch Chrome with the following flag: --disable-features=SSLCommonNameMismatchHandling
 ```
 
+# Limiting Disk Size
+
+- https://askubuntu.com/questions/1238214/big-var-log-journal
+- https://www.cyberciti.biz/faq/what-is-mysql-binary-log/
+
+```
+journalctl --disk-usage
+vi /etc/systemd/journald.conf
+# SystemMaxUse=100M
+journalctl --vacuum-time=10d
+journalctl --vacuum-size=100M
+journalctl --disk-usage
+
+du -sh /var/lib/mysql
+vi mysql.conf.d/mysqld.cnf
+# binlog_expire_logs_seconds      = 864000
+# max_binlog_size   = 100M
+systemctl restart mysql.service
+du -sh /var/lib/mysql
+```
+
+
 # Useful links
 
 - https://docs.joomla.org/How_do_you_recover_or_reset_your_admin_password%3F
