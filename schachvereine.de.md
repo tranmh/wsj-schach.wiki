@@ -149,7 +149,7 @@ Type 'yes' if you really want to continue: yes
 [INFO] Warning: Please delete the log files in /tmp/ispconfig-ai/var/log/setup-* once you don't need them anymore because they contain your passwords!
 ```
 
-Strato Firewall
+# Strato Firewall
 
 ```
 TODO
