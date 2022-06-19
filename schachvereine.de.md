@@ -1,3 +1,6 @@
+# ISPConfig
+https://212.227.13.232:8080
+
 # Useful Links
 
 - http://ispconfig.org/downloads/manual_en/manual_full_en.pdf
@@ -149,8 +152,32 @@ Type 'yes' if you really want to continue: yes
 [INFO] Warning: Please delete the log files in /tmp/ispconfig-ai/var/log/setup-* once you don't need them anymore because they contain your passwords!
 ```
 
-# Strato Firewall
+# Strato Firewall (TODO)
 
 ```
-TODO
+TCP:
+
+20,21,22,25,80,443,40110:40210,110,143,465,587,993,995,53,8080,8081
+UDP:
+
+53
 ```
+
+# /etc/bash.bashrc
+
+https://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html
+
+```
+vi /etc/bash.bashrc
+# put some usefule alias from: https://www.cyberciti.biz/tips/bash-aliases-mac-centos-linux-unix.html
+```
+
+# Example Configuration with ISPConfig for one client aka club
+
+- Add new client C0327
+- Add new site sfgoeppingen.schachvereine.de
+- Add new FTP-Account for client C0327 (no Shell user!)
+- Add new Database c1C0327 for client C0327
+- Add new Database user c1C0327
+- Add new Email forward sfgoeppingen@schachvereine.de -> cuong.tran@svw.info
+
