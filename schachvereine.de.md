@@ -181,3 +181,16 @@ vi /etc/bash.bashrc
 - Add new Database user c1C0327
 - Add new Email forward sfgoeppingen@schachvereine.de -> cuong.tran@svw.info
 
+# How To Enable FTPS For PureFTPd
+
+```
+echo 1 > /etc/pure-ftpd/conf/TLS
+
+mkdir -p /etc/ssl/private/
+
+openssl req -x509 -nodes -days 7300 -newkey rsa:2048 -keyout /etc/ssl/private/pure-ftpd.pem -out /etc/ssl/private/pure-ftpd.pem
+
+chmod 600 /etc/ssl/private/pure-ftpd.pem
+
+/etc/init.d/pure-ftpd-mysql restart
+```
