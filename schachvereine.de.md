@@ -197,3 +197,19 @@ chmod 600 /etc/ssl/private/pure-ftpd.pem
 
 /etc/init.d/pure-ftpd-mysql restart
 ```
+
+# Convert *.frm, *.myd, *myi to sql
+
+see https://www.rebasedata.com/convert-myisam-to-mysql-online
+
+```
+apt-get install openjdk-11-jre
+
+# download
+wget https://search.maven.org/remotecontent?filepath=com/rebasedata/client/0.0.5/client-0.0.5.jar
+
+# example usage:
+root@www:~/schachvereine_backup_idefix/databases/sfnabern# java -jar client-0.0.5.jar convert --output-format=mysql *.frm *.MYD *.MYI output-dir/
+
+# use output-dir/data.sql and import it to the new database i.e. using phpMyAdmin
+```
