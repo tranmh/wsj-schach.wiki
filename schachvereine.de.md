@@ -213,3 +213,7 @@ root@www:~/schachvereine_backup_idefix/databases/sfnabern# java -jar client-0.0.
 
 # use output-dir/data.sql and import it to the new database i.e. using phpMyAdmin
 ```
+
+# Convert *.frm, *.ibd to sql
+
+https://stackoverflow.com/questions/26868956/restore-table-structure-from-frm-and-ibd-files
