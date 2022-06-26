@@ -1,6 +1,9 @@
 # ISPConfig
 https://212.227.13.232:8080
 
+# phpMyAdmin
+https://212.227.13.232:8080/phpmyadmin
+
 # Useful Links
 
 - http://ispconfig.org/downloads/manual_en/manual_full_en.pdf
