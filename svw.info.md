@@ -11,10 +11,11 @@ OS: Ubuntu 20.04
 
 # Packages
 ```
-apt-get install php apache2 mysql-server htop sendmail vim php7.4-mysqli -y
+apt-get update
+apt-get install php apache2 mysql-server htop sendmail vim php-mysql -y
 systemctl enable mysql
 systemctl status apache2
-apt-get install php-mysql -y
+systemctl enable apache2
 apt-get install php-curl php-gd php-mbstring php-xml php-xmlrpc php-soap php-intl php-zip -y
 systemctl restart apache2
 ```
