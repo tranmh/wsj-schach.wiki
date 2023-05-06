@@ -148,3 +148,11 @@ systemctl status php8.1-fpm
 echo "<?php phpinfo(); ?>" > /var/www/html/info.php
 # you should see "Server API FPM/FastCGI"
 ```
+
+# PHPMyAdmin
+
+```
+apt-get install phpmyadmin
+# phpmyadmin admin password set the same as root password
+```
+
