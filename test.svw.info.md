@@ -154,5 +154,32 @@ echo "<?php phpinfo(); ?>" > /var/www/html/info.php
 ```
 apt-get install phpmyadmin
 # phpmyadmin admin password set the same as root password
+http://test.svw.info/phpmyadmin
+credentials can be found in /etc/phpmyadmin/config-db.php
 ```
 
+# Private Github Repo
+https://github.com/tranmh/portal64.git
+
+# Copy Database Dump
+```
+scp root@portal.svw.info:/root/mvdsb.sql.gz /root/
+gunzip mvdsb.sql.gz
+```
+
+# Create Database
+```
+mysql> create database mvdsb;
+mysql> create user 'portal'@'localhost' IDENTIFIED BY 'XXX'; # in /var/www/portal64/config/mivis/configuration.ini
+mysql> grant all privileges on mvdsb.* to 'portal'@'localhost';
+mysql> flush privileges;
+```
+
+# Import Database
+```
+mysql> use mvdsb;
+mysql> SET autocommit=0 ;
+mysql> source /root/mvdsb.sql; commit; 
+```
+
+# Create UUID
