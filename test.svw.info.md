@@ -185,5 +185,5 @@ mysql> source /root/mvdsb.sql; commit;
 # Create UUID
 ```
 mysql> ALTER TABLE person ADD COLUMN uuid varchar(36) after ID;
-UPDATE person SET uuid=(SELECT uuid());
+mysql> UPDATE person SET uuid=(SELECT uuid());
 ```
