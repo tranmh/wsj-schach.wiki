@@ -177,13 +177,27 @@ mysql> flush privileges;
 
 # Import Database
 ```
-mysql> use mvdsb;
+root@localhost:~# mysql
+mysql> use mvdsb
 mysql> SET autocommit=0 ;
-mysql> source /root/mvdsb.sql; commit; 
+mysql> source /root/mvdsb_2023-05-14.sql; commit;
 ```
 
 # Create UUID
 ```
 mysql> ALTER TABLE person ADD COLUMN uuid varchar(36) after ID;
 mysql> UPDATE person SET uuid=(SELECT uuid());
+mysql> commit;
+mysql> ALTER TABLE organisation ADD COLUMN uuid varchar(36) after ID;
+mysql> UPDATE organisation SET uuid=(SELECT uuid());
+mysql> commit;
+mysql> ALTER TABLE funktion ADD COLUMN uuid varchar(36) after ID;
+mysql> UPDATE funktion SET uuid=(SELECT uuid());
+mysql> commit;
+mysql> ALTER TABLE mitgliedschaft ADD COLUMN uuid varchar(36) after ID;
+mysql> UPDATE mitgliedschaft SET uuid=(SELECT uuid());
+mysql> commit;
+mysql> ALTER TABLE adresse ADD COLUMN uuid varchar(36) after ID;
+mysql> UPDATE adresse SET uuid=(SELECT uuid());
+mysql> commit;
 ```
